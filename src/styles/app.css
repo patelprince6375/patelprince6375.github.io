@@ -1,0 +1,292 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/ibm-plex-sans';
+@import '@fontsource/ibm-plex-mono/latin-400.css';
+@import '@fontsource/ibm-plex-mono/latin-500.css';
+
+/* ---------- Tokens ---------- */
+
+:root {
+  color-scheme: light;
+  --bg: #f5f7f9;
+  --bg-alt: #ebeff3;
+  --card: #ffffff;
+  --card-hover: #fafcfd;
+  --text: #131c27;
+  --text-muted: #4a586a;
+  --border: #d3dbe4;
+  --border-strong: #aab6c4;
+  --accent: #0a6b63;
+  --accent-hover: #07524c;
+  --accent-soft: #dcefec;
+  --on-accent: #ffffff;
+  --focus: #0a6b63;
+  --grid: #e3e9ef;
+  --shadow: 0 1px 2px rgb(19 28 39 / 0.05), 0 8px 24px -12px rgb(19 28 39 / 0.16);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0b1118;
+  --bg-alt: #0f1720;
+  --card: #131c27;
+  --card-hover: #172230;
+  --text: #e5ebf2;
+  --text-muted: #9dabbc;
+  --border: #243142;
+  --border-strong: #41536a;
+  --accent: #5cc8ba;
+  --accent-hover: #83dacf;
+  --accent-soft: #14302f;
+  --on-accent: #07211e;
+  --focus: #83dacf;
+  --grid: #15202c;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 28px -14px rgb(0 0 0 / 0.7);
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-bg: var(--bg);
+  --color-bg-alt: var(--bg-alt);
+  --color-card: var(--card);
+  --color-card-hover: var(--card-hover);
+  --color-text: var(--text);
+  --color-muted: var(--text-muted);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+
+  --font-sans: 'IBM Plex Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --text-display: clamp(2.5rem, 1.7rem + 3.4vw, 4.25rem);
+  --text-display--line-height: 1.04;
+  --text-title: clamp(1.75rem, 1.45rem + 1.2vw, 2.5rem);
+  --text-title--line-height: 1.15;
+
+  --radius-control: 4px;
+  --radius-card: 6px;
+  --shadow-card: var(--shadow);
+}
+
+/* ---------- Base ---------- */
+
+@layer base {
+  html {
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 600;
+    letter-spacing: -0.018em;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Only for in-page navigation: opening another page should not animate. */
+  html:has([data-page='home']) {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Shared patterns ---------- */
+
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+  }
+
+  .section {
+    padding-block: clamp(4rem, 8vw, 6.5rem);
+    border-top: 1px solid var(--border);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.125rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-control);
+    font-weight: 500;
+    transition:
+      background-color 150ms,
+      border-color 150ms,
+      color 150ms;
+  }
+
+  .btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .btn-primary {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .btn-primary:hover {
+    border-color: var(--accent-hover);
+    background: var(--accent-hover);
+    color: var(--on-accent);
+  }
+
+  .link {
+    color: var(--accent);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+    text-underline-offset: 0.25em;
+    transition: text-decoration-color 150ms;
+  }
+
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    background: var(--card);
+  }
+
+  .card-link {
+    position: relative;
+    transition:
+      border-color 150ms,
+      background-color 150ms,
+      box-shadow 150ms;
+  }
+
+  .card-link:hover {
+    border-color: var(--border-strong);
+    background: var(--card-hover);
+    box-shadow: var(--shadow);
+  }
+
+  /* Makes the whole card clickable while keeping one real link. */
+  .card-link-target::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-card);
+  }
+
+  .sheet-grid {
+    background-color: var(--card);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+}
+
+/* ---------- Scroll progress: CSS only, shown where supported ---------- */
+
+.scroll-progress {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    display: block;
+    position: absolute;
+    inset-inline: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--accent);
+    transform-origin: 0 50%;
+    animation: scroll-progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@keyframes scroll-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ---------- Theme icon and mobile drawer ---------- */
+
+[data-theme='dark'] .icon-moon,
+html:not([data-theme='dark']) .icon-sun {
+  display: none;
+}
+
+.drawer {
+  margin: 0 0 0 auto;
+  width: min(20rem, 88vw);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  border-left: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.drawer::backdrop {
+  background: rgb(5 9 14 / 0.6);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .drawer[open] {
+    animation: drawer-in 180ms ease-out;
+  }
+}
+
+@keyframes drawer-in {
+  from {
+    transform: translateX(2rem);
+    opacity: 0;
+  }
+}
+
+@media print {
+  header,
+  .no-print {
+    display: none;
+  }
+}

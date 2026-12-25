@@ -1,0 +1,46 @@
+# Development log
+
+## Phase 0: Safety and environment (2026-12-25)
+
+- **Completed:** verified the directory, confirmed it was empty, checked the toolchain.
+- **Decision:** the owner approved `prince-portfolio` as the local folder. The project and
+  repository name remains `prince-developer-portfolio`.
+- **Files created:** `docs/SAFETY_CHECKLIST.md`, `DEVELOPMENT_LOG.md`.
+- **Technologies configured:** none. Node 22.23.3, npm 10.9.9 and Git 2.43.0 are available.
+- **Tests executed:** none; there is no code yet.
+- **Issues remaining:** a CV PDF is needed from the owner for the download button.
+- **Next:** Phase 1, architecture plan for owner review.
+
+## Phase 1: Architecture (2026-12-25)
+
+- **Completed:** architecture, design system, page structure and data models. The owner approved the plan.
+
+## Phase 2: Foundation (2026-12-25)
+
+- **Completed:** React 19, React Router 8 with pre-rendering, Vite 8, Tailwind CSS 4, strict TypeScript 6,
+  ESLint 10, Prettier, Vitest and Playwright. All direct dependencies are pinned.
+- **Decisions:** TypeScript 6 because `typescript-eslint` does not support 7 yet. Axe browser tests replace the
+  JSX accessibility lint plugin, which does not support ESLint 10.
+
+## Phases 3 to 5: Design, content and integrations (2026-12-25)
+
+- **Completed:** design tokens, both themes, all named components, responsive layouts, 5 project pages,
+  8 case studies with 14 diagrams in total, project filter, GitHub integration, contact links, SEO metadata,
+  sitemap and 404 page.
+- **Decision:** no Framer Motion, because CSS covers the few transitions needed.
+
+## Phase 6: Testing (2026-12-25)
+
+- **Fixed:** duplicated content on unknown project addresses, clipped diagrams on desktop and tablet, and
+  wording that implied planned projects were already being built.
+- **Tests executed:** type check, lint, 88 unit and component tests, 47 browser tests at three sizes (1 skipped
+  because the mobile drawer does not exist on desktop), and the link check including external links. All passed.
+- **Checked in a separate temporary copy:** CV download with a placeholder PDF, and hosting at a domain root.
+
+## Phases 7 and 8: Documentation and deployment preparation (2026-12-25)
+
+- **Completed:** README, architecture, deployment and security documents, CI workflow, and a manual deployment
+  workflow.
+- **Not tested:** the GitHub workflows, which can only run after the repository is published.
+- **Issues remaining:** the CV PDF, and optional employment dates and job titles, are needed from the owner.
+- **Next:** owner approval before any push or deployment.

@@ -1,0 +1,17 @@
+node_modules/
+build/
+dist/
+.react-router/
+playwright-report/
+test-results/
+coverage/
+*.log
+.DS_Store
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.claude/
