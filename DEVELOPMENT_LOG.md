@@ -88,3 +88,9 @@
 
 - **Changed:** the site address to `https://patelprince6375.github.io/`, which needs the GitHub repository to be
   named `patelprince6375.github.io`. Canonical links are on, and `robots.txt` is now at the root of the domain.
+
+## Demo projects folder (2026-12-25)
+
+- **Added:** `Project/` holds demo projects. Each has its own Git repository, so this repository, ESLint and Prettier
+  ignore the folder.
+- **Started:** the Laravel API Engineering demo. Its status on the site stays Planned until its repository is public.
