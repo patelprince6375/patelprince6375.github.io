@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
-import { Links, Meta, Outlet, Scripts, ScrollRestoration } from 'react-router';
+import { Links, Meta, Outlet, Scripts, ScrollRestoration, useLocation } from 'react-router';
 import { Footer } from '~/components/layout/Footer';
 import { Navbar } from '~/components/layout/Navbar';
+import { useInstantPageChange } from '~/hooks/useInstantPageChange';
 import { assetPath } from '~/utils/url';
 import './styles/app.css';
 
@@ -33,6 +34,7 @@ export function Layout({ children }: { children: ReactNode }) {
 }
 
 export default function Root() {
+  useInstantPageChange(useLocation().pathname);
   return (
     <>
       <Navbar />

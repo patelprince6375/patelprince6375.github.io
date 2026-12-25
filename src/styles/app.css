@@ -107,7 +107,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Only for in-page navigation: opening another page should not animate. */
+  /* For links within the home page. useInstantPageChange turns it off between pages. */
   html:has([data-page='home']) {
     scroll-behavior: smooth;
   }

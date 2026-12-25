@@ -44,3 +44,10 @@
 - **Not tested:** the GitHub workflows, which can only run after the repository is published.
 - **Issues remaining:** the CV PDF, and optional employment dates and job titles, are needed from the owner.
 - **Next:** owner approval before any push or deployment.
+
+## Publication and first fix (2026-12-25)
+
+- **Published:** the owner pushed the repository and ran the deployment workflow. CI, the deployment and a check
+  of the live site passed.
+- **Fixed:** a page opened from the home page appeared partway down and glided to the top. Earlier tests missed
+  it because they run with reduced motion. A new browser test runs with animations on, and also covers Back.

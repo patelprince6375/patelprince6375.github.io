@@ -156,3 +156,36 @@ test('CV button matches whether a CV exists, and downloads it', async ({ page })
   await button.first().click();
   expect((await download).suggestedFilename()).toBe('Prince-Patel-CV.pdf');
 });
+
+test.describe('with animations on', () => {
+  test.use({ contextOptions: { reducedMotion: 'no-preference' } });
+
+  test('changing page is instant, while links within the page scroll smoothly', async ({
+    page,
+  }) => {
+    /** Scroll position in the first frame that shows the given heading. */
+    const positionWhenShown = async (heading: string) => {
+      const position = await page.waitForFunction(
+        (text) => document.querySelector('h1')?.textContent === text && { y: scrollY },
+        heading,
+      );
+      return ((await position.jsonValue()) as { y: number }).y;
+    };
+
+    await page.goto('');
+    await expect(page.getByText('sample-repository')).toBeAttached();
+    await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'smooth');
+
+    const link = page.locator('#projects').getByRole('link', { name: 'Multi-Tenant SaaS CRM' });
+    await link.evaluate((element) => {
+      element.scrollIntoView({ behavior: 'instant', block: 'center' });
+    });
+    const before = await page.evaluate(() => scrollY);
+    await link.click();
+    expect(await positionWhenShown('Multi-Tenant SaaS CRM')).toBe(0);
+
+    await page.goBack();
+    expect(Math.abs((await positionWhenShown('Er. Prince Patel')) - before)).toBeLessThan(5);
+    await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'smooth');
+  });
+});
