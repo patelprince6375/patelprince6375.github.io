@@ -42,6 +42,7 @@ const test = base.extend<{ guard: undefined }>({
 const pages = [
   ['home', ''],
   ['project', 'projects/multi-tenant-saas-crm/'],
+  ['product', 'products/mark-jobs/'],
   ['case study', 'case-studies/mysql-query-optimization/'],
   ['not found', 'missing-page/'],
 ] as const;
@@ -188,4 +189,14 @@ test.describe('with animations on', () => {
     expect(Math.abs((await positionWhenShown('Er. Prince Patel')) - before)).toBeLessThan(5);
     await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'smooth');
   });
+});
+
+test('the navigation fits at the width where it first appears', async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await page.goto('');
+  await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(overflow).toBe(0);
 });

@@ -8,7 +8,8 @@ export interface Profile {
   experience: string;
   location: string;
   countryCode: string;
-  education: { degree: string; institution: string; graduation: string };
+  availability: string;
+  education: { degree: string; institution: string; graduation: string }[];
   email: string;
   githubUsername: string;
   githubUrl: string;
@@ -22,10 +23,13 @@ export interface SkillGroup {
 }
 
 export interface ExperienceEntry {
+  role: string;
   organisation: string;
-  /** Only set when the owner has supplied it. */
-  engagement?: string;
-  summary: string;
+  location: string;
+  /** Year and month, such as 2024-07. */
+  start: string;
+  /** Null for a current role. */
+  end: string | null;
   work: string[];
 }
 
@@ -85,4 +89,34 @@ export interface CaseStudy {
   security: string[];
   testing: string[];
   tradeoffs: string[];
+}
+
+export interface Product {
+  slug: string;
+  title: string;
+  summary: string;
+  /** Main technologies, without versions. */
+  technologies: string[];
+  status: 'Live' | 'In Development';
+  links: { label: string; url: string }[];
+  /** Only products with a case study get their own page. */
+  caseStudy?: {
+    problem: string;
+    features: { name: string; detail: string }[];
+    considerations: string[];
+    diagram: Diagram;
+  };
+}
+
+export interface ClientProject {
+  /** Empty until confirmed. */
+  technologies: string[];
+  title: string;
+  summary: string;
+}
+
+export interface Automation {
+  title: string;
+  technologies: string[];
+  diagram: Diagram;
 }

@@ -29,7 +29,7 @@ h1 { font-size: 92px; line-height: 1; letter-spacing: -.02em; margin: 0 0 24px; 
 p { font-size: 38px; margin: 0; } .accent { width: 120px; height: 8px; background: #5cc8ba; }
 .meta { color: #9dabbc; font-size: 28px; }
 </style><div class="accent"></div><div><h1>${field('name')}</h1><p>${field('title')}</p></div>
-<p class="meta">SaaS, Backend Architecture, DevOps, AI Integration</p>`);
+<p class="meta">PHP, Laravel, Node.js, React, MySQL</p>`);
 await page.evaluate(() => document.fonts.ready);
 await page.screenshot({ path: local('public/images/og.png') });
 await browser.close();

@@ -1,12 +1,13 @@
 import { Section } from '~/components/common/Section';
 import { experience } from '~/data/experience';
+import { formatMonth } from '~/utils/format';
 
 export function ExperienceTimeline() {
   return (
     <Section
       id="experience"
       title="Professional experience"
-      intro="Professional and freelance work. Project details stay confidential."
+      intro="Employment, freelance work and my own companies. Client and project details stay confidential."
       split
     >
       <ol className="border-l border-line-strong">
@@ -16,18 +17,19 @@ export function ExperienceTimeline() {
               className="absolute top-2 -left-[5.5px] size-2.5 rounded-[2px] border border-accent bg-bg"
               aria-hidden
             />
-            <h3 className="text-xl">{entry.organisation}</h3>
-            {entry.engagement && entry.work.length > 0 && (
-              <p className="text-muted">{entry.engagement}</p>
-            )}
-            <p className="mt-2 text-lg text-muted">{entry.summary}</p>
-            {entry.work.length > 0 && (
-              <ul className="mt-4 grid list-disc gap-x-10 gap-y-1.5 pl-5 marker:text-line-strong sm:grid-cols-2">
-                {entry.work.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            )}
+            <h3 className="text-xl">{entry.role}</h3>
+            <p className="mt-1 font-medium">
+              {entry.organisation}, {entry.location}
+            </p>
+            <p className="text-muted">
+              <time dateTime={entry.start}>{formatMonth(entry.start)}</time> to{' '}
+              {entry.end ? <time dateTime={entry.end}>{formatMonth(entry.end)}</time> : 'present'}
+            </p>
+            <ul className="mt-3 list-disc space-y-1.5 pl-5 marker:text-line-strong">
+              {entry.work.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
           </li>
         ))}
       </ol>

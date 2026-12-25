@@ -7,7 +7,7 @@ export function Skills() {
     <Section
       id="skills"
       title="Technical skills"
-      intro="Backend and database work is my main strength. The rest supports it."
+      intro="I work across the full stack. Backend and database work is my strongest area."
       split
       tinted
     >

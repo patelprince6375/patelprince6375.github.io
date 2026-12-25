@@ -48,8 +48,20 @@ export function personSchema() {
     url: absoluteUrl(''),
     email: `mailto:${profile.email}`,
     address: { '@type': 'PostalAddress', addressCountry: profile.countryCode },
-    alumniOf: { '@type': 'CollegeOrUniversity', name: profile.education.institution },
-    knowsAbout: ['PHP', 'Laravel', 'MySQL', 'REST APIs', 'SaaS', 'Database Design'],
+    alumniOf: profile.education.map(({ institution }) => ({
+      '@type': 'EducationalOrganization',
+      name: institution,
+    })),
+    knowsAbout: [
+      'PHP',
+      'Laravel',
+      'Node.js',
+      'React',
+      'MySQL',
+      'REST APIs',
+      'SaaS',
+      'Database Design',
+    ],
     sameAs: [profile.githubUrl, profile.linkedinUrl],
   };
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { projects } from '~/data/projects';
-import { formatDate } from '~/utils/format';
+import { formatDate, formatMonth } from '~/utils/format';
 import { ALL, filterProjects, projectTechnologies } from '~/utils/projects';
 import { toggleTheme } from '~/utils/theme';
 import { absoluteUrl, assetPath, lastSegment, safeExternalUrl } from '~/utils/url';
@@ -44,6 +44,7 @@ describe('formatDate', () => {
   it('formats ISO dates and tolerates bad ones', () => {
     expect(formatDate('2026-03-05T23:30:00Z')).toBe('5 Mar 2026');
     expect(formatDate('')).toBe('Unknown date');
+    expect(formatMonth('2024-07')).toBe('Jul 2024');
   });
 });
 

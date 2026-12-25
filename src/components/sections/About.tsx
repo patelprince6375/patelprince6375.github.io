@@ -12,10 +12,16 @@ export function About() {
       </div>
       <div className="mt-10 max-w-2xl border-t border-line pt-6">
         <h3 className="text-lg">Education</h3>
-        <p className="mt-2">{education.degree}</p>
-        <p className="text-muted">
-          {education.institution}, {education.graduation}
-        </p>
+        <ul className="mt-2 space-y-3">
+          {education.map(({ degree, institution, graduation }) => (
+            <li key={degree}>
+              {degree}
+              <span className="block text-muted">
+                {institution}, {graduation}
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
     </Section>
   );

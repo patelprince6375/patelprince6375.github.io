@@ -10,7 +10,7 @@ export function ContactSection() {
     <Section
       id="contact"
       title="Contact"
-      intro="For backend roles, freelance work or a technical conversation, email is the best way to reach me."
+      intro={`${profile.availability} Email is the best way to reach me.`}
       split
     >
       <a

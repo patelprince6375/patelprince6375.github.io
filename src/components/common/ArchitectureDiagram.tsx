@@ -102,7 +102,7 @@ export function ArchitectureDiagram({ diagram, bare }: Props) {
           role="img"
           aria-labelledby={`${id}-title ${id}-description`}
           className="mx-auto block h-auto w-full"
-          style={{ minWidth: width * 0.74, maxWidth: width * 1.1 }}
+          style={{ minWidth: width * 0.72, maxWidth: width * 1.1 }}
         >
           <title id={`${id}-title`}>{diagram.title}</title>
           <desc id={`${id}-description`}>{diagram.description}</desc>

@@ -1,14 +1,14 @@
 import type { Diagram } from '~/types';
 
 export const heroDiagram: Diagram = {
-  title: 'Typical shape of a Laravel backend',
+  title: 'Typical shape of a full stack application',
   description:
-    'A client calls a Laravel API, which reads and writes MySQL. Slow work goes to queue workers, which call AI and third-party services.',
+    'A React interface calls a Laravel API, which reads and writes MySQL. Slow work goes to queue workers, which call AI and third-party services.',
   nodes: [
     {
       id: 'client',
-      label: 'Web and mobile',
-      detail: 'REST clients',
+      label: 'React interface',
+      detail: 'web, mobile',
       col: 0,
       row: 0,
       kind: 'external',

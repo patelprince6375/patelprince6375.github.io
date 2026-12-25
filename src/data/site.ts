@@ -7,7 +7,7 @@ export const site = {
   origin: 'https://patelprince6375.github.io',
   basePath: '/prince-developer-portfolio/',
   canonicalConfirmed: false,
-  title: 'Er. Prince Patel | PHP Laravel Backend Engineer',
+  title: 'Er. Prince Patel | Full Stack Developer | PHP, Laravel, React',
   description:
-    'Prince Patel is a PHP and Laravel backend engineer in India with 4+ years of professional experience in SaaS applications, REST APIs and MySQL.',
+    'Prince Patel is a full stack developer with 4+ years of experience in PHP, Laravel, Node.js, React and MySQL, building SaaS platforms and REST APIs.',
 } as const;

@@ -58,3 +58,28 @@
   `cv/cv.html` and stops if it is not two pages.
 - **Left out:** phone number, street address, date and place of birth, nationality and marital status.
 - **Changed:** graduation year to 2022, as stated on the owner's CV. To be confirmed against the certificate.
+
+## Site matched to the CV (2026-12-25)
+
+- **Changed:** title to Full Stack Developer, introduction, skills, job titles, dates, education, search and
+  sharing metadata, and the sharing image. At the owner's request the site now names Mark Technology and Mark
+  Computer Education. No logos, code or designs from them are used.
+- **Added:** a test that compares roles, dates and education on the site with the CV.
+- **Next:** Mark Technology product case studies, once the owner supplies the details.
+
+## Mark Technology products (2026-12-25)
+
+- **Added:** a Products section, three product case studies with flow diagrams, and three client projects without
+  client names. The CV lists the same products.
+- **Sources:** the owner's list, the public pages the owner supplied and, with the owner's written permission for
+  seven named folders, package names from dependency files (read only). No source code, `.env` file, sign-in or
+  database was accessed, and no logos or screenshots were used.
+- **Confirmed by the owner:** technologies, MySQL, and the owner's role: guiding developers and managing delivery
+  through CI/CD. Mark WhatsApp was left out because it is based on a purchased script.
+- **To be confirmed by the owner:** the flows and client permissions.
+
+## Workflow automations (2026-12-25)
+
+- **Added:** three Zapier workflows built by the owner, with flow diagrams, and Zapier and OpenAI API in the skills
+  and CV.
+- **Confirmed by the owner:** the WhatsApp API skill, and describing client projects without names.

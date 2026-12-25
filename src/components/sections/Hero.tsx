@@ -7,8 +7,8 @@ import { heroDiagram } from '~/data/hero-diagram';
 import { profile } from '~/data/profile';
 
 const titleBlock = [
-  { term: 'Core stack', value: 'PHP, Laravel, MySQL, REST APIs' },
-  { term: 'Also works with', value: 'React, Docker, Azure, CI/CD' },
+  { term: 'Core stack', value: 'PHP, Laravel, React, MySQL' },
+  { term: 'Also works with', value: 'Node.js, Docker, Azure, CI/CD' },
   { term: 'Experience', value: profile.experience },
   { term: 'Location', value: profile.location },
 ];
