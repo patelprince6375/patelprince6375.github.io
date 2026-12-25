@@ -94,3 +94,5 @@
 - **Added:** `Project/` holds demo projects. Each has its own Git repository, so this repository, ESLint and Prettier
   ignore the folder.
 - **Started:** the Laravel API Engineering demo. Its status on the site stays Planned until its repository is public.
+- **Completed:** the Laravel API Engineering demo is public and its CI passes, including the Docker setup. The site and CV
+  now link to it.

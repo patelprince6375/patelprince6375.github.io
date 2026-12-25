@@ -10,37 +10,48 @@ export const projects: Project[] = [
     slug: 'laravel-api-engineering',
     title: 'Laravel API Engineering',
     summary:
-      'A reference REST API that shows how I structure authentication, validation, resources and error handling in Laravel.',
-    status: 'Planned',
-    repositoryUrl: null,
-    technologies: ['PHP', 'Laravel', 'MySQL'],
+      'An equipment lending REST API with roles, queued emails and reservations that can never be double-booked.',
+    status: 'Completed',
+    repositoryUrl: 'https://github.com/patelprince6375/laravel-api-engineering',
+    technologies: ['PHP', 'Laravel', 'MySQL', 'Docker'],
     purpose:
-      'Show a small API built to the standard I would want in a shared codebase: predictable responses, explicit authorization and tests that describe the contract.',
+      'Show a small, finished API that others can run and read. Its main challenge is concurrency: two people must never reserve the same item for overlapping dates, even when their requests arrive at the same moment.',
     features: [
-      { name: 'Authentication', detail: 'Token-based sign-in with expiry and revocation.' },
-      { name: 'Authorization', detail: 'Policies decide who may read or change each record.' },
       {
-        name: 'REST APIs',
-        detail: 'Versioned, resource-oriented routes with correct status codes.',
+        name: 'No double booking',
+        detail:
+          'A row lock makes requests for one item take turns. A test proves it with eight processes.',
       },
-      { name: 'Validation', detail: 'Form requests keep input rules out of controllers.' },
-      { name: 'Pagination', detail: 'Cursor pagination with a capped page size.' },
-      { name: 'API resources', detail: 'Response shapes are separate from database columns.' },
-      { name: 'Error handling', detail: 'One documented error format for every failure.' },
-      { name: 'Automated testing', detail: 'Feature tests cover each endpoint and its denials.' },
+      { name: 'Authentication', detail: 'Bearer tokens that expire, with login rate limits.' },
+      { name: 'Roles', detail: 'Policies decide what members, staff and admins may do.' },
+      {
+        name: 'Queued emails',
+        detail: 'A worker sends approvals and overdue reminders, with retries.',
+      },
+      { name: 'Error handling', detail: 'One format for every failure, based on RFC 9457.' },
+      { name: 'Lists', detail: 'Filters and cursor pagination with a capped page size.' },
+      {
+        name: 'Automated testing',
+        detail: 'Tests on MySQL cover each endpoint and refused access.',
+      },
       { name: 'API documentation', detail: 'An OpenAPI description checked against the tests.' },
+      {
+        name: 'Docker and CI',
+        detail: 'GitHub Actions runs every check and starts the Docker setup.',
+      },
     ],
     diagram: {
       title: 'Request path',
       description:
-        'A client request passes through authentication and rate limiting, is validated by a form request, handled by a controller and action, and returned through an API resource.',
+        'A client request passes through authentication and rate limiting, is validated by a form request and handled by an action, which locks and saves the data in MySQL. The response returns through an API resource. Emails wait in a queue in MySQL until a worker sends them.',
       nodes: [
         { id: 'client', label: 'API client', col: 0, row: 0, kind: 'external' },
         { id: 'guard', label: 'Middleware', detail: 'auth, rate limit', col: 1, row: 0 },
         { id: 'request', label: 'Form request', detail: 'validate, authorize', col: 2, row: 0 },
-        { id: 'action', label: 'Action', detail: 'business rule', col: 2, row: 1 },
+        { id: 'action', label: 'Action', detail: 'lock, check, save', col: 2, row: 1 },
         { id: 'resource', label: 'API resource', detail: 'response shape', col: 1, row: 1 },
-        { id: 'db', label: 'MySQL', col: 3, row: 1, kind: 'store' },
+        { id: 'db', label: 'MySQL', detail: 'data and queue', col: 3, row: 1, kind: 'store' },
+        { id: 'worker', label: 'Queue worker', detail: 'sends emails', col: 3, row: 2 },
       ],
       edges: [
         { from: 'client', to: 'guard', label: 'HTTPS' },
@@ -49,6 +60,7 @@ export const projects: Project[] = [
         { from: 'action', to: 'db', label: 'query' },
         { from: 'action', to: 'resource' },
         { from: 'resource', to: 'client', label: 'JSON' },
+        { from: 'db', to: 'worker', label: 'jobs' },
       ],
     },
     relatedCaseStudies: ['rest-api-architecture', 'secure-api-authentication'],

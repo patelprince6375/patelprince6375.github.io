@@ -28,10 +28,11 @@ describe('Projects', () => {
     expect(screen.getByRole('article')).toHaveTextContent('Job Portal Platform');
   });
 
-  it('shows a status on every card and links to its page', () => {
+  it('shows the status of every project and links to its page', () => {
     show(<Projects />);
+    expect(screen.getAllByText('Completed')).toHaveLength(1);
+    expect(screen.getAllByText('Planned')).toHaveLength(4);
     for (const card of screen.getAllByRole('article')) {
-      expect(within(card).getByText('Planned')).toBeInTheDocument();
       expect(within(card).getByRole('link')).toHaveAttribute(
         'href',
         expect.stringMatching(/^\/projects\/.+\/$/),

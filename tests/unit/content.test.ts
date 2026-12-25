@@ -62,7 +62,7 @@ describe.each(diagrams)('diagram: %s', (_name, diagram) => {
 });
 
 describe('projects', () => {
-  it('covers the five planned demonstration projects with unique slugs', () => {
+  it('covers the five demonstration projects with unique slugs', () => {
     expect(projects).toHaveLength(5);
     expect(new Set(projects.map((project) => project.slug)).size).toBe(5);
   });
