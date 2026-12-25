@@ -33,17 +33,18 @@ Open the address that the command prints, including `/prince-developer-portfolio
 
 All content is typed data in `src/data/`.
 
-| To change                             | Edit                                                    |
-| ------------------------------------- | ------------------------------------------------------- |
-| Name, introduction, contact details   | `profile.ts`                                            |
-| Skills and experience                 | `skills.ts`, `experience.ts`                            |
-| A project's status or repository link | `projects.ts`                                           |
-| Case studies                          | `case-studies.ts`                                       |
-| Repositories shown first              | `featured-repos.ts`                                     |
-| Public address                        | `site.ts`                                               |
-| CV                                    | Add `public/documents/prince-patel-cv.pdf` and rebuild. |
+| To change                             | Edit                                            |
+| ------------------------------------- | ----------------------------------------------- |
+| Name, introduction, contact details   | `profile.ts`                                    |
+| Skills and experience                 | `skills.ts`, `experience.ts`                    |
+| A project's status or repository link | `projects.ts`                                   |
+| Case studies                          | `case-studies.ts`                               |
+| Repositories shown first              | `featured-repos.ts`                             |
+| Public address                        | `site.ts`                                       |
+| CV                                    | `cv/cv.html`, then run `npm run cv` and rebuild |
 
-The Download CV button appears only when that file exists.
+The Download CV button appears only when `public/documents/prince-patel-cv.pdf` exists. Keep private versions of the
+CV in `private/`, which Git ignores.
 
 Set a project's `repositoryUrl` only after its repository is public. Tests fail if a project is marked
 Completed without one.

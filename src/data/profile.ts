@@ -18,7 +18,7 @@ export const profile: Profile = {
   education: {
     degree: 'B.Tech Information Technology',
     institution: 'Swarrnim Startup & Innovation University',
-    graduation: '2023',
+    graduation: '2022',
   },
   email: 'princework724@gmail.com',
   githubUsername: 'patelprince6375',

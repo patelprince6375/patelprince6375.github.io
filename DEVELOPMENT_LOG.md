@@ -51,3 +51,10 @@
   of the live site passed.
 - **Fixed:** a page opened from the home page appeared partway down and glided to the top. Earlier tests missed
   it because they run with reduced motion. A new browser test runs with animations on, and also covers Back.
+
+## Public CV (2026-12-25)
+
+- **Added:** a two-page Full Stack Developer CV, written from the owner's existing CV. `npm run cv` builds it from
+  `cv/cv.html` and stops if it is not two pages.
+- **Left out:** phone number, street address, date and place of birth, nationality and marital status.
+- **Changed:** graduation year to 2022, as stated on the owner's CV. To be confirmed against the certificate.
