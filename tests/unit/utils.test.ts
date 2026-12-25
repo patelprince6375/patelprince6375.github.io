@@ -30,8 +30,8 @@ describe('safeExternalUrl', () => {
 
 describe('paths', () => {
   it('adds the base path once', () => {
-    expect(assetPath('/images/og.png')).toBe('/prince-developer-portfolio/images/og.png');
-    expect(absoluteUrl('')).toBe('https://patelprince6375.github.io/prince-developer-portfolio/');
+    expect(assetPath('/images/og.png')).toBe('/images/og.png');
+    expect(absoluteUrl('')).toBe('https://patelprince6375.github.io/');
   });
 
   it('reads the slug with or without a trailing slash', () => {

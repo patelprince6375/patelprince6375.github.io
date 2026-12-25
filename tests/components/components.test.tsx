@@ -99,7 +99,7 @@ describe('links', () => {
     expect(container).toBeEmptyDOMElement();
     rerender(<DownloadCvLink file="documents/cv.pdf" />);
     const link = screen.getByRole('link', { name: 'Download CV' });
-    expect(link).toHaveAttribute('href', '/prince-developer-portfolio/documents/cv.pdf');
+    expect(link).toHaveAttribute('href', '/documents/cv.pdf');
     expect(link).toHaveAttribute('download');
   });
 

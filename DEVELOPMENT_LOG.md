@@ -83,3 +83,8 @@
 - **Added:** three Zapier workflows built by the owner, with flow diagrams, and Zapier and OpenAI API in the skills
   and CV.
 - **Confirmed by the owner:** the WhatsApp API skill, and describing client projects without names.
+
+## Address change (2026-12-25)
+
+- **Changed:** the site address to `https://patelprince6375.github.io/`, which needs the GitHub repository to be
+  named `patelprince6375.github.io`. Canonical links are on, and `robots.txt` is now at the root of the domain.

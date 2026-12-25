@@ -15,7 +15,7 @@ npm ci
 npm run dev
 ```
 
-Open the address that the command prints, including `/prince-developer-portfolio/`.
+Open the address that the command prints. The live site is https://patelprince6375.github.io/.
 
 | Command                | Purpose                                                             |
 | ---------------------- | ------------------------------------------------------------------- |
